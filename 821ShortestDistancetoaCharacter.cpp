@@ -34,7 +34,7 @@ public:
     }
 };
 
-class Solution { // 2 pointers
+class Solution { //lower bound
 public:
     vector<int> shortestToChar(string s, char c) {
         vector<int> ans(s.size() , INT_MAX);
@@ -51,6 +51,31 @@ public:
             if (find != pos.begin()) ans[i] = min(ans[i] , i - *prev(find));//หาและเปรียบเทียบระยะทางจากฝั่งซ้าย
             // ที่ใช้ min เพราะโจทถาม shortest disctance
             // prev คือ? คือการย้อนกลับไป 1 ตำเเหน่งจากตำเเหน่งที่อยู่ คือย้อนกลับนั้นเเหละ
+        }
+        return ans;
+    }
+};
+
+class Solution { // DP
+public:
+    vector<int> shortestToChar(string s, char c) {
+        vector<int> ans(s.size() , INT_MAX);
+        for (int i = 0 ; i < s.size();i++){ // ซ้าย -> ขวา
+            //เราจะยังไม่ให้ค่าพวกที่ index ก่อนหน้าที่เราจะเจอ C จะไปให้ค่าอีกทีตอนหา ขวา -> ซ้าย
+            if (s[i] == c) { //ถ้า index นี้ == c
+                ans[i] = 0; //เปลี่ยนค่าที่ index นั้นระยะทาง = 0
+            } else {
+                if (i > 0 and ans[i-1] != INT_MAX) ans[i] = ans[i - 1] + 1;
+                //ถ้าไม่เจอเช็คก่อน มากกว่า 0? and ไม่เท่ากับตัวที่เรายังไม่กำหนดค่าให้ไหม?
+                //ถ้าใช่ให้ทำ ans[i-1] ลดค่า index นั้น เเละ + 1 [ขยับไปอีกช่องของ ans (ขยับไปอีก 1 index)]
+            }
+        }
+        int dist = 1; //เก็บระยะทางจากตำแหน่ง c ล่าสุดที่พบทางขวา
+        for (int i = s.size() - 1; i >= 0;i--){ // ขวา -> ซ้าย
+            if (s[i] == c) { // ถ้าเจอ C
+                dist = 0; //ให้ reset ค่าไปเป็น 0
+            } else dist++; //เเต่ถ้าไม่เจอก็เเค่ + ระยะ
+            ans[i] = min(ans[i] , dist); //บันทึกตัวที่ค่าน้อยที่สุด(shortest distance) ลงไปใน ans
         }
         return ans;
     }
