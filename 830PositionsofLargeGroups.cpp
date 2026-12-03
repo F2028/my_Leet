@@ -1,0 +1,35 @@
+#include <iostream>
+#include <unordered_map>
+#include <map>
+#include <vector>
+#include <algorithm>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>    
+#include <set>
+#include <cmath>
+#include <sstream>
+#include <climits>
+#include <queue>
+#include <stack>
+#include <numeric>
+using namespace std;
+class Solution {
+public:
+    vector<vector<int>> largeGroupPositions(string s) {
+        vector<vector<int>> ans;
+        int count = 1;
+        for (int i = 1 ; i < s.size();i++){ //วนเช็คว่าตัวที่เราตรงตอนนี้กะตัวข้างหน้ามันตรงกันไหม
+            if (s[i] == s[i - 1]) {
+                count++; //ถ้าใช้ ความยาว ++
+            } else {
+            if (count >= 3) ans.push_back({i - count , i - 1}); // ใช้ >= 3 เพราะโจทกำหนด
+            // i - count = ต้วจุด start , i - 1 = ตัว end
+            count = 1;
+            }
+        }
+        if (count >= 3) ans.push_back({(int)s.size() - count , (int)s.size() - 1});
+        // เราจะใช้ s.size() เเทน i เพราะมันตรงกับ สูตรพอดี
+        return ans;
+    }
+};
