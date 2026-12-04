@@ -28,3 +28,16 @@ public:
         return image;
     }
 };
+
+class Solution { // bitswise ope
+public:
+    vector<vector<int>> flipAndInvertImage(vector<vector<int>>& image) {
+        for (auto &a : image){
+            reverse(a.begin() , a.end()); // กลับด้าน เเถว rows
+            for (auto &b : a){ // collums
+                b ^= 1; // ถ้า 0 ^ 1 = 0 , ถ้า 1 ^ 1 = 1
+            }
+        }
+        return image;
+    }
+};
