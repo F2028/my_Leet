@@ -38,16 +38,34 @@ class Solution { //2 pointer คำนวณ length จากข้างใน
 public:
     vector<vector<int>> largeGroupPositions(string s) {
         vector<vector<int>> ans;
-        int start = 0;
+        int start = 0; // เอาไว้จับกลุ่มใหม่
         for (int i = 1; i < s.size();i++){
             if (s[i] != s[i - 1]) {
-                int length = i - start;
+                int length = i - start; // สูตรหา length
                 if (length >= 3) ans.push_back({start , i - 1});
-                start = i;
+                start = i; // ตั้งให้เป็นตำเเหน่งล่าสุดตอนเปลี่ยนกลุ่มใหม่
             } 
         }
         int length = s.size() - start;
         if (length >= 3) ans.push_back({start , (int)s.size() - 1});
     return ans;
+    }
+};
+
+
+class Solution { //while loop
+public:
+    vector<vector<int>> largeGroupPositions(string s) {
+        vector<vector<int>> ans;
+        int i = 0;
+        while (i < s.size()){
+        int start = i;
+        while (i < s.size() and s[i] == s[start]){
+            i++;
+        }
+        int length = i - start;
+        if (length >= 3) ans.push_back({start , i - 1});
+    }
+        return ans;
     }
 };
