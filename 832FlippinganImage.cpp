@@ -42,7 +42,7 @@ public:
     }
 };
 
-class Solution {
+class Solution { // Ternary Operator
 public:
     vector<vector<int>> flipAndInvertImage(vector<vector<int>>& image) {
         for (int i = 0; i < image.size();i++){
