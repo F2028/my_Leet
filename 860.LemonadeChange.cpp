@@ -68,3 +68,23 @@ public:
         return  true;
     }
 };
+
+class Solution { // greedy + map // AI!!! comments
+public:
+    bool lemonadeChange(vector<int>& bills) {
+        unordered_map<int, int> con; // key = ชนิดแบงค์, value = จำนวนที่มีในมือ
+        for (int b : bills) {
+            con[b]++;                // รับแบงค์ b จากลูกค้า
+            int change = b - 5;      // เงินที่ต้องทอน = แบงค์ที่จ่าย - ราคา 5
+            for (int a : {10, 5}) {  // ทอนจากแบงค์ใหญ่ก่อน (10 แล้วค่อย 5)
+                // ทอนด้วย a ได้ ถ้ายังต้องทอน >= a และมีแบงค์ a เหลือ
+                while (change >= a and con[a] > 0) {
+                    change -= a;     // ส่วนที่ต้องทอนลดลง
+                    con[a]--;        // แบงค์ a ในมือลดลง 1 ใบ
+                }
+            }
+            if (change != 0) return false; // ทอนไม่ครบ = แบงค์ไม่พอ
+        }
+        return true;
+    }
+};
