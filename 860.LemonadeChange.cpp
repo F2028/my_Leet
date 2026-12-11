@@ -49,3 +49,22 @@ public:
         return  true;
     }
 };
+
+class Solution { // switch case
+public:
+    bool lemonadeChange(vector<int>& bills) {
+        int five = 0 , ten = 0;
+        for (auto a : bills){
+            switch(a){
+                case 5: five++; break; // กรณี 5 บวก
+                case 10: if (!five) return false; // กรณี 10 ถ้าไม่มี 5 false; else ลบ five บวก ten
+                else five-- , ten++; break;
+                case 20: if (five and ten) ten-- , five--; //กรณี 20 ถ้ามี five and ten ลบทั้ง 2
+                else if (five >= 3) five-=3; //ถ้า condition เเรกไม่ผ่าน มาอันนี้ถ้า five >= 3 ถอนไป 3 เเบง
+                else return false; // ไม่เข้า condition ไหนเลย return false;
+                break;
+            }
+        }
+        return  true;
+    }
+};
