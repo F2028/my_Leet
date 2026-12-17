@@ -14,18 +14,6 @@
 #include <stack>
 #include <numeric>
 using namespace std;
-vector<vector<int>> transpose(vector<vector<int>>& matrix) {
-    vector<vector<int>> res;
-    for (int j = 0; j < matrix[0].size(); j++) {
-        vector<int> row;
-        for (int i = 0; i < matrix.size(); i++) {
-            row.push_back(matrix[i][j]);
-        }
-        res.push_back(row);
-    }
-    return res;
-}
-
 class Solution { // myself
 public:
     vector<vector<int>> transpose(vector<vector<int>>& matrix) {
@@ -38,5 +26,20 @@ public:
             }
         }
         return result;
+    }
+};
+
+class Solution { // myself
+public:
+    vector<vector<int>> transpose(vector<vector<int>>& matrix) {
+        vector<vector<int>> res;
+        for (int i = 0 ; i < matrix[0].size();i++){ // ต้องวน colum ก่อนเพราะ ถ้าวน row ก่อนมันจะ out of bound
+            vector<int> temp;
+            for (int j = 0 ; j < matrix.size();j++){
+                temp.push_back(matrix[j][i]);
+            }
+            res.push_back(temp);
+        }
+        return res;
     }
 };
