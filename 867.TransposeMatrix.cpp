@@ -43,3 +43,18 @@ public:
         return res;
     }
 };
+
+class Solution { // for-ranged loop
+public:
+    vector<vector<int>> transpose(vector<vector<int>>& matrix) {
+        vector<vector<int>> result(matrix[0].size());
+        for (auto& a : matrix){
+            int j = 0;
+            for (int b : a){
+               result[j].push_back(b);
+               j++;
+            }
+        }
+        return result;
+    }
+};
