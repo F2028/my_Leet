@@ -30,3 +30,23 @@ public:
         return ans;
     }
 };
+
+class Solution {
+public:
+    int binaryGap(int n) {
+        int last = -1; // เอาไว้เก็บตัวท้าย
+        int ans = 0; // หา Gap
+        int pos = 0; // ตำเเหน่ง
+        while (n > 0){
+            if (n % 2 == 1){
+                if (last != -1){ // check ว่าเคยเจอ -1?
+                    ans = max(ans , pos - last);
+                }
+                last = pos;
+            }
+            n = n / 2; //เปลี่ยนค่า n 
+            pos++;
+        }
+        return ans;
+    }
+};
