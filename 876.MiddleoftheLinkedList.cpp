@@ -37,3 +37,22 @@ public:
         return head;
     }
 };
+
+class Solution { // fn do the work
+public:
+    void findmid(ListNode* head ,int& x){
+        while(head){
+            x++;
+            head = head->next;
+        }
+        x /= 2;
+    }
+    ListNode* middleNode(ListNode* head) {
+        int count = 0;
+        findmid(head , count);
+        while (count--){
+            head = head->next;
+        }
+        return head;
+    }
+};
