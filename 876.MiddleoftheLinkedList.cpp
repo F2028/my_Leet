@@ -56,3 +56,28 @@ public:
         return head;
     }
 };
+
+class Solution { 
+public:
+    ListNode* middleNode(ListNode* head) {
+        ListNode* fast = head;
+        ListNode* slow = head;
+        while (fast != nullptr and fast->next != nullptr){ // check ปัจจุบันกับตัวข้างหน้า
+            slow = slow->next;
+            fast = fast->next->next; // ไวกว่า slow 1 ก้าวเพราะเอาไว้ check
+        }
+        return slow;
+    }
+};
+
+class Solution { // ได้เหมือนกัน
+public:
+    ListNode* middleNode(ListNode* head) {
+        ListNode* fast = head;
+        while (fast != nullptr and fast->next != nullptr){ // check ปัจจุบันกับตัวข้างหน้า
+            head = head->next;
+            fast = fast->next->next; // ไวกว่า slow 1 ก้าวเพราะเอาไว้ check
+        }
+        return head;
+    }
+};
